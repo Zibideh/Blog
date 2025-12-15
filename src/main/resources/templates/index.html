@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org/" >
+<head>
+    <meta charset="UTF-8">
+    <title>Mon blog</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<form action="/" method="get">
+<input type="text" name="auteur" placeholder="Rechercher par auteur" />
+<button type="submit">Rechercher</button>
+</form>
+
+<h1>Mon blog</h1>
+<a href="/nouveau">Créer un nouvel article</a>
+<ul>
+    <li th:each="article : ${articles}">
+        <a th:href="@{/detail/{id}(id=${article.id})}" th:text="article.titre"></a>
+        — par <span th:text="${article.auteur}"></span>
+        [<a th:href="@{/{id}/modifier(id=${article.id})}">Modifier</a>]
+        [<a th:href="@{/{id}/supprimer(id=${article.id})}">Supprimer</a>]
+    </li>
+</ul>
+
+
+</div>
+</body>
+</html>

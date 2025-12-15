@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org/" >
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire Article</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<h1 th:text="article.id == null ? 'Créer un article' : 'Modifier lárticle'"></h1>
+<form th:action="@{article.id == null} ? '/nouveau' : '/' + article.id + '/modifier'}" method="post" th:object="${article}">
+    <label>Titre:</label>
+    <input type="text" th:field="*{titre}" required/><br>
+
+    <label>Auteur:</label>
+    <input type="text" th:field="*{auteur}" required/><br>
+
+    <label>Contenu:</label>
+    <textarea th:field="*{contenu}" required></textarea><br>
+
+<button type="submit">Enregistrer</button>
+    <a href="/">Annuler</a>
+
+  </button>
+
+</form>
+</head>
+</html>
